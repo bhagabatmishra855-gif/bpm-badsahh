@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 6: Register New User</title>
+  <style>body{font-family:Arial;margin:20px;}#output{margin-top:20px;white-space:pre-wrap;background:#f0f0f0;padding:10px;}</style>
+</head>
+<body>
+  <h2>Task 6: Register New User</h2>
+  <input id="username" placeholder="Username"/>
+  <input id="password" placeholder="Password" type="password"/>
+  <button onclick="registerUser()">Register</button>
+  <div id="output"></div>
+  <script>
+    function registerUser() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if (!username || !password) return alert('Username and Password required');
+      fetch('http://localhost:3000/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      })
+      .then(response => response.text())
+      .then(data => { document.getElementById('output').textContent = data; })
+      .catch(error => { document.getElementById('output').textContent = 'Error: ' + error; });
+    }
+  </script>
+</body>
+</html>

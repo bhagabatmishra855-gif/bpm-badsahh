@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 1: Get All Books</title>
+  <style>body{font-family:Arial;margin:20px;}#output{margin-top:20px;white-space:pre-wrap;background:#f0f0f0;padding:10px;}</style>
+</head>
+<body>
+  <h2>Task 1: Get All Books</h2>
+  <button onclick="getAllBooks()">Get All Books</button>
+  <div id="output"></div>
+  <script>
+    function getAllBooks() {
+      fetch('http://localhost:3000/books')
+        .then(response => response.json())
+        .then(data => { document.getElementById('output').textContent = JSON.stringify(data, null, 2); })
+        .catch(error => { document.getElementById('output').textContent = 'Error: ' + error; });
+    }
+  </script>
+</body>
+</html>

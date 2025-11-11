@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 13: Search by Title</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    #output { margin-top: 20px; white-space: pre-wrap; background: #f0f0f0; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Task 13: Search Books by Title</h2>
+  <input id="title" placeholder="Enter Title" />
+  <button onclick="searchByTitle()">Search</button>
+  <div id="output"></div>
+  <script>
+    function searchByTitle() {
+      const title = document.getElementById('title').value.trim();
+      if (!title) return alert('Enter Title');
+      fetch('http://localhost:3000/books/title/' + encodeURIComponent(title))
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+        })
+        .catch(error => {
+          document.getElementById('output').textContent = 'Error: ' + error;
+        });
+    }
+  </script>
+</body>
+</html>

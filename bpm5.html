@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 5: Get Book Reviews</title>
+  <style>body{font-family:Arial;margin:20px;}#output{margin-top:20px;white-space:pre-wrap;background:#f0f0f0;padding:10px;}</style>
+</head>
+<body>
+  <h2>Task 5: Get Book Reviews</h2>
+  <input id="isbn" placeholder="Enter ISBN"/>
+  <button onclick="getReviews()">Get Reviews</button>
+  <div id="output"></div>
+  <script>
+    function getReviews() {
+      const isbn = document.getElementById('isbn').value.trim();
+      if (!isbn) return alert('Enter ISBN');
+      fetch('http://localhost:3000/books/' + encodeURIComponent(isbn) + '/reviews')
+        .then(response => response.json())
+        .then(data => { document.getElementById('output').textContent = JSON.stringify(data, null, 2); })
+        .catch(error => { document.getElementById('output').textContent = 'Error: ' + error; });
+    }
+  </script>
+</body>
+</html>

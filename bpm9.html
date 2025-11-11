@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 9: Delete Book Review</title>
+  <style>body{font-family:Arial;margin:20px;}#output{margin-top:20px;white-space:pre-wrap;background:#f0f0f0;padding:10px;}</style>
+</head>
+<body>
+  <h2>Task 9: Delete Book Review</h2>
+  <input id="isbn" placeholder="Book ISBN"/>
+  <button onclick="deleteReview()">Delete Review</button>
+  <div id="output"></div>
+  <script>
+    function deleteReview() {
+      const isbn = document.getElementById('isbn').value.trim();
+      const token = window.localStorage.getItem('token');
+      if (!isbn) return alert('ISBN required');
+      if (!token) return alert('Login required (Task 7)');
+      fetch('http://localhost:3000/books/' + encodeURIComponent(isbn) + '/review', {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(response => response.text())
+      .then(data => { document.getElementById('output').textContent = data; })
+      .catch(error => { document.getElementById('output').textContent = 'Error: ' + error; });
+    }
+  </script>
+</body>
+</html>

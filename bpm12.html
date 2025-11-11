@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 12: Search by Author</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    #output { margin-top: 20px; white-space: pre-wrap; background: #f0f0f0; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Task 12: Search Books by Author</h2>
+  <input id="author" placeholder="Enter Author" />
+  <button onclick="searchByAuthor()">Search</button>
+  <div id="output"></div>
+  <script>
+    function searchByAuthor() {
+      const author = document.getElementById('author').value.trim();
+      if (!author) return alert('Enter Author');
+      fetch('http://localhost:3000/books/author/' + encodeURIComponent(author))
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+        })
+        .catch(error => {
+          document.getElementById('output').textContent = 'Error: ' + error;
+        });
+    }
+  </script>
+</body>
+</html>

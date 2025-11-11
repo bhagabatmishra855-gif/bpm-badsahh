@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task 8: Add/Modify Review</title>
+  <style>body{font-family:Arial;margin:20px;}#output{margin-top:20px;white-space:pre-wrap;background:#f0f0f0;padding:10px;}</style>
+</head>
+<body>
+  <h2>Task 8: Add/Modify Review</h2>
+  <input id="isbn" placeholder="Book ISBN"/>
+  <textarea id="review" placeholder="Your review" cols="40" rows="3"></textarea><br/>
+  <button onclick="addModifyReview()">Add/Modify Review</button>
+  <div id="output"></div>
+  <script>
+    function addModifyReview() {
+      const isbn = document.getElementById('isbn').value.trim();
+      const review = document.getElementById('review').value.trim();
+      const token = window.localStorage.getItem('token');
+      if (!isbn || !review) return alert('ISBN and review required');
+      if (!token) return alert('Login required (Task 7)');
+      fetch('http://localhost:3000/books/' + encodeURIComponent(isbn) + '/review', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ review })
+      })
+      .then(response => response.text())
+      .then(data => { document.getElementById('output').textContent = data; })
+      .catch(error => { document.getElementById('output').textContent = 'Error: ' + error; });
+    }
+  </script>
+</body>
+</html>
